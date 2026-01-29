@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Fitness & Sport Training</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1d2671, #c33764);
+    color: white;
+    min-height: 100vh;
+}
+
+.container {
+    padding: 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    backdrop-filter: blur(10px);
+}
+
+.card:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.25);
+}
+
+.workout {
+    display: none;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    max-width: 550px;
+    margin: 25px auto;
+}
+
+ul li {
+    background: rgba(255,255,255,0.2);
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.back-btn, .random-btn {
+    display: block;
+    margin: 30px auto;
+    padding: 14px 35px;
+    border-radius: 30px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    color: #c33764;
+}
+
+.random-btn {
+    background: #fff;
+}
+
+.section-title {
+    margin-top: 80px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- STARTSEITE -->
+<div class="container" id="home">
+    <h1>Training auswählen</h1>
+
+    <button class="random-btn" onclick="randomWorkout()">🎲 Zufälliges Training</button>
+
+    <h2>Fitness-Trainingsmethoden</h2>
+    <div class="grid">
+        <div class="card" onclick="showWorkout('schnellkraft')">Schnellkraft</div>
+        <div class="card" onclick="showWorkout('maximalkraft')">Maximalkraft</div>
+        <div class="card" onclick="showWorkout('ausdauer')">Ausdauer</div>
+        <div class="card" onclick="showWorkout('beweglichkeit')">Beweglichkeit</div>
+        <div class="card" onclick="showWorkout('intensitaet')">Intensitätstraining</div>
+        <div class="card" onclick="showWorkout('entspannung')">Entspannung</div>
+    </div>
+
+    <h2 class="section-title">Sportarten</h2>
+    <div class="grid">
+        <div class="card" onclick="showWorkout('fussball')">⚽ Fußball</div>
+        <div class="card" onclick="showWorkout('basketball')">🏀 Basketball</div>
+        <div class="card" onclick="showWorkout('handball')">🤾 Handball</div>
+        <div class="card" onclick="showWorkout('schwimmen')">🏊 Schwimmen</div>
+    </div>
+</div>
+
+<!-- FITNESSMETHODEN -->
+<div class="container workout" id="schnellkraft">
+<h2>Schnellkraft Workout</h2>
+<ul>
+<li>Box Jumps – 30 Sekunden</li>
+<li>Jump Squats – 30 Sekunden</li>
+<li>Medizinball-Würfe – 40 Sekunden</li>
+<li>Sprints – 20 Sekunden</li>
+<li>Kettlebell Swings – 40 Sekunden</li>
+</ul>
+<button class="back-btn" onclick="goHome()">Zurück</button>
+</div>
+
+<div class="container workout" id="maximalkraft">
+<h2>Maximalkraft Workout</h2>
+<ul>
+<li>Kniebeugen</li>
+<li>Kreuzheben</li>
+<li>Bankdrücken</li>
+<li>Schulterdrücken</li>
+<li>Klimmzüge</li>
+</ul>
+<button class="back-btn" onclick="goHome()">Zurück</button>
+</div>
+
+<div class="container workout" id="ausdauer">
+<h2>Ausdauer Workout</h2>
+<ul>
+<li>Joggen – 10 Minuten</li>
+<li>Radfahren – 8 Minuten</li>
+<li>Rudern – 6 Minuten</li>
+<li>Seilspringen – 3 Minuten</li>
+<li>Burpees – 45 Sekunden</li>
+</ul>
+<button class="back-btn" onclick="goHome()">Zurück</button>
+</div>
+
+<div class="container workout" id="beweglichkeit">
+<h2>Beweglichkeit Workout</h2>
+<ul>
+<li>Hüftmobilisation – 60 Sekunden</li>
+<li>Wirbelsäulenrotation – 60 Sekunden</li>
+<li>Schulterkreisen – 45 Sekunden</li>
+<li>Beinrückseiten-Dehnung – 60 Sekunden</li>
+<li>Sonnengruß – 3 Minuten</li>
+</ul>
+<button class="back-btn" onclick="goHome()">Zurück</button>
+</div>
+
+<div class="container workout" id="intensitaet">
+<h2>Intensitätstraining (HIIT)</h2>
+<ul>
+<li>Burpees – 40 Sekunden</li>
+<li>Mountain Climbers – 40 Sekunden</li>
+<li>Jump Lunges – 40 Sekunden</li>
+<li>High Knees – 30 Sekunden</li>
+<li>Plank Jacks – 30 Sekunden</li>
+</ul>
+<button class="back-btn" onclick="goHome()">Zurück</button>
+</div>
+
+<div class="container workout" id="entspannung">
+<h2>Entspannung & Regeneration</h2>
+<ul>
+<li>Atemübungen – 5 Minuten</li>
+<li>Meditation – 7 Minuten</li>
+<li>Faszientraining – 5 Minuten</li>
+<li>Sanftes Yoga – 8 Minuten</li>
+</ul>
+<button class="back-btn" onclick="goHome()">Zurück</button>
+</div>
+
+<!-- SPORTARTEN -->
+<div class="container workout" id="fussball">
+<h2>Fußball Training</h2>
+<ul>
+<li>Sprints mit Richtungswechsel – 30 Sekunden</li>
+<li>Koordinationsleiter – 45 Sekunden</li>
+<li>Einbeinige Kniebeugen – 40 Sekunden</li>
+<li>Core-Stabilisation – 60 Sekunden</li>
+</ul>
+<button class="back-btn" onclick="goHome()">Zurück</button>
+</div>
+
+<div class="container workout" id="basketball">
+<h2>Basketball Training</h2>
+<ul>
+<li>Vertikale Sprünge – 30 Sekunden</li>
+<li>Defensive Slides – 40 Sekunden</li>
+<li>Reaktionsdrills – 45 Sekunden</li>
+<li>Core-Rotation – 60 Sekunden</li>
+</ul>
+<button class="back-btn" onclick="goHome()">Zurück</button>
+</div>
+
+<div class="container workout" id="handball">
+<h2>Handball Training</h2>
+<ul>
+<li>Sprungwürfe – 30 Sekunden</li>
+<li>Schulterkräftigung – 45 Sekunden</li>
+<li>Agility Drills – 40 Sekunden</li>
+<li>Ausfallschritte – 45 Sekunden</li>
+</ul>
+<button class="back-btn" onclick="goHome()">Zurück</button>
+</div>
+
+<div class="container workout" id="schwimmen">
+<h2>Schwimmen Training</h2>
+<ul>
+<li>Rumpfstabilisation – 60 Sekunden</li>
+<li>Theraband-Züge – 45 Sekunden</li>
+<li>Bein-Kick-Training – 60 Sekunden</li>
+<li>Atemtechnik – 3 Minuten</li>
+</ul>
+<button class="back-btn" onclick="goHome()">Zurück</button>
+</div>
+
+<script>
+function showWorkout(id){
+    document.getElementById("home").style.display = "none";
+    document.querySelectorAll(".workout").forEach(w => w.style.display = "none");
+    document.getElementById(id).style.display = "block";
+}
+
+function goHome(){
+    document.getElementById("home").style.display = "block";
+    document.querySelectorAll(".workout").forEach(w => w.style.display = "none");
+}
+
+function randomWorkout(){
+    const workouts = [
+        "schnellkraft","maximalkraft","ausdauer","beweglichkeit",
+        "intensitaet","entspannung","fussball","basketball","handball","schwimmen"
+    ];
+    const random = workouts[Math.floor(Math.random() * workouts.length)];
+    showWorkout(random);
+}
+</script>
+
+</body>
+</html>
